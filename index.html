@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stack & Đệ quy - Phân tích biểu thức</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #00f7ff;
+            text-align: center;
+        }
+
+        .container {
+            margin-top: 80px;
+            background: rgba(0,0,0,0.6);
+            width: 60%;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px #00f7ff;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #00f7ff;
+        }
+
+        h2 {
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            background: #00f7ff;
+            color: black;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: white;
+            box-shadow: 0 0 15px #00f7ff;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+
+        .highlight {
+            color: #00ff99;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>STACK & ĐỆ QUY</h1>
+    <h2>Phân tích biểu thức toán học</h2>
+
+    <form method="POST">
+        <input type="text" name="expression"
+               placeholder="Nhập biểu thức (vd: 5+3*(7-3))"
+               value="{{ expression }}">
+        <br>
+        <button type="submit">TÍNH TOÁN</button>
+    </form>
+
+    {% if postfix %}
+    <div class="result">
+        <p><strong>Postfix:</strong> {{ postfix }}</p>
+        <p class="highlight">Kết quả (Stack): {{ result_stack }}</p>
+        <p class="highlight">Kết quả (Đệ quy): {{ result_recursive }}</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
